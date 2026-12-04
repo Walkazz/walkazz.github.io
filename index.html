@@ -126,28 +126,6 @@
   #tgb:active{transform:translateY(0) scale(.93);animation:none}
   #tgb:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
   @media (max-width:700px){#tgb{width:auto;padding:0 16px}}
-  #chatBtn::after{display:none}
-  #chatBtn{overflow:visible;padding:14px 26px;border-color:rgba(255,209,102,.95);
-       color:#fff9eb;font-weight:800;
-       background:linear-gradient(160deg,#ffb84d,#ff8a00 50%,#e05e00);
-       box-shadow:0 16px 44px rgba(255,150,30,.55),0 0 0 3px rgba(255,209,102,.35),inset 0 2px 0 rgba(255,255,255,.55);
-       animation:jellyIdle 5.6s ease-in-out infinite,chatpulse 2.6s ease-in-out infinite,chatGlow 3.2s ease-in-out infinite}
-  @keyframes chatpulse{
-       0%,100%{box-shadow:0 16px 44px rgba(255,150,30,.5),0 0 0 3px rgba(255,209,102,.3),inset 0 2px 0 rgba(255,255,255,.55)}
-       50%{box-shadow:0 22px 60px rgba(255,150,30,.85),0 0 0 6px rgba(255,209,102,.5),inset 0 2px 0 rgba(255,255,255,.55)}}
-  @keyframes chatGlow{
-       0%,100%{filter:drop-shadow(0 0 6px rgba(255,180,80,.7))}
-       50%{filter:drop-shadow(0 0 14px rgba(255,180,80,1))}}
-  #chatBtn:hover{border-color:#ffe08a;transform:translateY(-4px) scale(1.07);
-       box-shadow:0 26px 64px rgba(255,150,30,.75),0 0 0 5px rgba(255,209,102,.4)}
-  #chatBadge{position:absolute;top:-9px;right:-9px;min-width:20px;height:20px;padding:0 5px;
-       border-radius:999px;background:#ef4444;color:#fff;font-size:12px;font-weight:800;
-       line-height:20px;text-align:center;letter-spacing:0;display:none;
-       box-shadow:0 2px 8px rgba(0,0,0,.35);
-       transition:transform .25s cubic-bezier(.34,1.56,.64,1),opacity .25s ease}
-  #chatBadge.show{display:block;animation:pop .3s cubic-bezier(.34,1.56,.64,1) both}
-  @keyframes pop{from{transform:scale(.5);opacity:0}to{transform:scale(1);opacity:1}}
-
   #themeToggle{display:none}
   .display{width:64px;height:34px;border-radius:999px;background:#F3F3F3;
            box-shadow:10px 10px 30px rgba(0,0,0,0.05) inset;cursor:pointer;position:relative;
@@ -575,7 +553,7 @@
 
   @media (prefers-reduced-motion: reduce){
     .blob,.emblem,.emblem .glint,.ticker-track,.scrollcue span,.kicker::before,
-    .btn,#chatBtn,.btn::after{animation:none!important}
+    .btn,.btn::after{animation:none!important}
     .reveal{opacity:1;transform:none;transition:none}
   }
 
@@ -588,7 +566,6 @@
     .topveil{height:78px}
     .topright{top:auto;bottom:12px;left:10px;right:118px;gap:8px;justify-content:flex-start}
     .btn{padding:11px 16px;font-size:11.5px;border-radius:16px;box-shadow:0 8px 20px rgba(6,18,36,.45)}
-    #chatBtn{padding:11px 18px;font-size:12px}
     .display{width:54px;height:30px}
     .circle{width:22px;height:22px}
     .circle svg{width:14px}
@@ -647,7 +624,6 @@
   </div>
 
   <div class="topright">
-    <a class="btn" id="chatBtn" href="/chat">Чат<span id="chatBadge"></span></a>
     <a id="tgb" href="https://t.me/lexozxc" target="_blank" rel="noopener" aria-label="Наш Telegram-канал">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
         <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
@@ -820,7 +796,6 @@
           <div class="band-btns">
             <button class="btn" id="regBtn2" type="button">Регистрация на турнир</button>
             <a class="btn" href="/grid">Открыть сетку</a>
-            <a class="btn" href="/chat">Чат турнира</a>
           </div>
 
           <div class="replays" id="replays">
@@ -844,7 +819,6 @@
       <div>Dota 2 · школьный турнир 2026 · школа №1, г. Ивдель</div>
       <div>
         <a href="/grid">Сетка</a> ·
-        <a href="/chat">Чат</a> ·
         <a href="/ideas">Идеи</a>
       </div>
     </div>
@@ -852,10 +826,6 @@
 
   <div class="credit"><a href="#" onclick="return false">by: ruinhead, gleblandstona</a></div>
 
-  <div class="hint" id="chatHint" role="status">
-    <span class="x" aria-hidden="true">×</span>
-    <b>Чат</b>: самая главная часть этого проекта, при проведении турниров капитаны и участники пишут в чат
-  </div>
   <div class="hint" id="tgbHint" role="status">
     <span class="x" aria-hidden="true">×</span>
     <b>Telegram</b>: наш канал турнира — подписывайся на @lexozxc
@@ -1081,35 +1051,6 @@
 </script>
 <script src="live.js"></script>
 <script>
-    (function () {
-    const badge = document.getElementById('chatBadge');
-    const chatBtn = document.getElementById('chatBtn');
-    const KEY = 'chatUnread';
-
-    function getUnread() {
-      try { return parseInt(localStorage.getItem(KEY), 10) || 0; } catch (e) { return 0; }
-    }
-    function setUnread(n) {
-      const v = Math.max(0, n);
-      try { localStorage.setItem(KEY, String(v)); } catch (e) {}
-      return v;
-    }
-    function renderBadge() {
-      const n = getUnread();
-      badge.textContent = n > 9 ? '9+' : n;
-      badge.classList.toggle('show', n > 0);
-    }
-
-    window.addChatMessage = function () {
-      setUnread(getUnread() + 1);
-      renderBadge();
-    };
-
-    if (chatBtn) chatBtn.addEventListener('click', function () { setUnread(0); renderBadge(); });
-    renderBadge();
-  })();
-</script>
-<script>
   (function () {
     const API = 'https://ideas.kirillshamraev.workers.dev/';
     const btn = document.getElementById('regBtn');
@@ -1162,26 +1103,6 @@
         msg.textContent = 'Нет связи с сервером, попробуйте ещё раз.';
       }
     });
-  })();
-</script>
-<script>
-  (function () {
-    const hint = document.getElementById('chatHint');
-    if (!hint) return;
-    const KEY = 'chatHintSeen';
-    let seen = false;
-    try { seen = localStorage.getItem(KEY) === '1'; } catch (e) {}
-
-    function hide() {
-      hint.classList.remove('show');
-      try { localStorage.setItem(KEY, '1'); } catch (e) {}
-    }
-
-    if (!seen) setTimeout(function () { hint.classList.add('show'); }, 900);
-    hint.addEventListener('click', hide);
-    const chat = document.getElementById('chatBtn');
-    if (chat) chat.addEventListener('click', hide);
-    setTimeout(hide, 16000);
   })();
 </script>
 <script>
