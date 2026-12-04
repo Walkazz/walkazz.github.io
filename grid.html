@@ -1,4 +1,4 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="ru">
 <head>
 <meta charset="utf-8">
@@ -536,7 +536,7 @@
       state.forEach(m => {
         if (m.a === s || m.b === s){ played++; if ((m.a===s && m.winner==='a') || (m.b===s && m.winner==='b')) wins++; }
       });
-      return `<tr><td>${i+1}</td><td>${s}</td><td class="score-cell">${wins}/${played}</td></tr>`;
+      return `<tr><td>${i+1}</td><td>${i===0 ? 'Smurf power' : s}</td><td class="score-cell">${wins}/${played}</td></tr>`;
     }).join('');
     document.getElementById('teamRows').innerHTML = rows;
   }
